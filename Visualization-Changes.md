@@ -2,7 +2,7 @@
 ### fitter
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
-<tr><td>type</td><td>String</td><td>"regressionLeastSquares", "densityEstimation", "classification"</td><td></td><td></td><td><b>Mandatory to specify</b></td></tr>
+<tr><td>type</td><td>String</td><td>"regressionLeastSquares", "densityEstimation", "classification", "clustering"</td><td></td><td></td><td><b>Mandatory to specify</b></td></tr>
 <tr><td>gridConfig</td><td>Dictionary</td><td>see table below</td><td></td><td></td><td></td></tr>
 <tr><td>adaptivityConfig</td><td>Dictionary</td><td>see table below</td><td></td><td></td><td></td></tr>
 <tr><td>crossValidation</td><td>Dictionary</td><td>see table below</td><td></td><td></td><td></td></tr>
@@ -14,15 +14,58 @@
 <tr><td>learner</td><td>Dictionary</td><td>see table below</td><td></td><td></td><td></td></tr>
 <tr><td>parallelConfig</td><td>Dictionary</td><td>see table below</td><td></td><td></td><td></td></tr>
 <tr><td>geometryConfig</td><td>Dictionary</td><td>see table below</td><td></td><td></td><td></td></tr>
-<tr><td>clusteringConfig</td><td>Dictionary</td><td>see table below</td><td></td><td></td><td></td></tr>
+<tr><td>clusteringConfig</td><td>Dictionary</td><td>see table below</td><td></td><td>type = "clustering"</td><td></td></tr>
 </table>
-##clusteringConfig
 
 
+The clustering configuration allows to specify parameters related to density based clustering models. 
+### clusteringConfig
+<table>
+<tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
+<tr><td>kNearestNeighbors</td><td>Integer</td><td>[1, numberDataPoints]</td><td>This parameters establish the number of nearest neighbors uses to generate the graph</td><td></td><td>10</td></tr>
+<tr><td>minDensityThreshold</td><td>Float</td><td>[0,1]</td><td>Percentage of the max density threshold to be used as the minimum density threshold when generating the hierarchical clustering</td><td></td><td>0.1</td></tr>
+<tr><td>maxDensityThreshold</td><td>Dictionary</td><td>[0,1]</td><td>Percentage of the max density threshold to be used as the maximum density threshold when generating the hierarchical clustering</td><td></td><td>0.5</td></tr>
+<tr><td>steps</td><td>Integer</td><td>[1,inf)</td><td>Number of steps to run the post processing clustering step to generate a hierarchical clustering</td><td></td><td>10</td></tr>
+</table>
 
+# Visualization Module
+This module generates csv and json outputs which are to be used to generate plots. This in turn will help the user to get a visual output of their models and their data. Note that the json output is to be used as input for the plotly library. This library is available in python, R, Matlab and Javascript programming languages.
 
+As for this version, the visualization module generates outputs for Density Estimation, Classification and Clustering Models. Visualization for Regression Models are still under development. The output is to be used to generate scatterplots, heatmaps or linear cuts plots. Heatmaps and linear cuts are generated per each batch trained, while scatterplots are generated per fold. The format and content of the plots will depend on the model trained and can be consulted in the following table:
+<table>
+<tr><th>Model type</th><th>Plots</th>
+<tr><td>Density Estimation</td><td>Scatterplots: Shows all of the data points with the density values obtained from the model. If the data has 3 or more dimensions, a 2 dimensional embedding of the data will be shown.<br></br><br></br>
+Heatmaps: Shows a density heatmap with the sparse grid used in the current batch to train the model. If the model has 3 or more dimensions, the module will generate multiple outputs in which 2 dimensions will be used to generate cuts in of 0.5 of length value and 2 dimensions will be used to evaluate the heatmap. The remaining dimensions will be fixed at a constant value of 0.5. All possible combinations will be generated.<br></br><br></br>
+Linearcuts: Shows the linear cut projection of the density estimation model taking one dimension as variable. If the model has 2 or more dimensions, the module will generate multiple outputs in which 2 dimensions will be used to generate cuts in of 0.5 of length value and 1 dimension will be used to evaluate the graph. The remaining dimensions will be fixed at a constant value of 0.5. All possible combinations will be generated.<br></br><br></br>
+</td></tr>
+<tr><td>Classification</td><td>Scatterplots: Shows all of the data points with the predicted labels obtained from the model. If the data has 3 or more dimensions, a 2 dimensional embedding of the data will be shown.<br></br><br></br>
+Heatmaps: Shows a classification heatmap with the sparse grids used in the current batch to train the each class' density estimation model and the data points with its predicted labels. If the model has 3 or more dimensions, the module will generate multiple outputs in which 2 dimensions will be used to generate cuts in intervals of 0.5 of length value and 2 dimensions will be used to evaluate the heatmap. The remaining dimensions will be fixed at a constant value of 0.5. The data will plotted by taking the values of the used dimensions. All possible combinations will be generated.<br></br>
+<br></br>
+Additionally per class, a heatmap of the class' density estimation model will be generated as described in the plots for density estimation models.<br></br><br></br>
+Linearcuts: Shows per class the linear cut projection of the density estimation model as described in the plots for density estimation models.<br></br><br></br>
+</td></tr>
+<tr><td>Clustering</td><td>Scatterplots: There are 2 outputs: <br></br><br></br>
+The first output will show all of the data points with the values obtained by the density estimation model and the connections generated through the nearest neighbors graph. If the data has 3 or more dimensions, a 2 dimensional embedding of the data will be shown. <br></br><br></br>
+The second output will be a graph with all of the data set with their corresponding cluster labels and a slider in which the user will be able to visualize the clusters obtained per level in the hierarchy. In each level, the graph connections will be shown for the newly created clusters.If the data has 3 or more dimensions, a 2 dimensional embedding of the data will be shown. <br></br><br></br>
+Heatmaps: Shows the density estimation heatmap of the trained density estimation as described in the plots for density estimation models.<br></br><br></br>
+Linearcuts: Shows linear cut projection of the density estimation model as described in the plots for density estimation models.<br></br><br></br></td></tr>
+<tr><td>Regression</td><td>Currently not available</td>
+</table>
 
-# Visualization Configuration
+## PlotTing using plotly
+The version of plotly used is 4.0.0
+### Python
+```
+from plotly.offline import plot
+import json
+
+with open(PATH_TO_JSON_FILE, 'r') as f:
+   fig = json.load(f)
+
+plot(fig, filename=PATH_TO_HTML_FILE+".html")
+```
+
+## Visualization Configuration
 
 This attribute contains all the parameters necessary to run the visualization module. Note that this module is entirely optional so it must be defined in order to execute it. If the user wants to execute the module with all of the default parameters, an empty dictionary with key they "visualization" in the config file will suffice.
 
@@ -64,16 +107,6 @@ parameters contains the technical parameters to run the visualization algorithm 
 <tr><td>theta</td><td>Float</td><td>(0,1]</td><td>Summarization threshold of a set of points used by the algorithm to approximate the probability distributions. More information about this parameter can be found in [this paper](https://lvdmaaten.github.io/publications/papers/JMLR_2014.pdf) at Section 4.2.</td><td>algorithm="tsne"</td><td>0.5</td></tr>
 <tr><td>seed</td><td>Integer</td><td>(0,Inf)</td><td>The seed to set in order to initialize the algorithm</td><td>algorithm="tsne"</td><td>System’s current time</td></tr>
 <tr><td>maxNumberIterations</td><td>Integer</td><td>[1,Inf)</td><td>Maximum number of iteration in which the gradient descent will be run</td><td>Algorithm which uses gradient descent</td><td>1000</td></tr>
-</table>
-
-## Plot types
-Different plot types exists for different model
-<table>
-<tr><th>Plot type</th><th>Plot Description</th>
-<tr><th>"Scatterplots"</th><th></th>
-<tr><th>Model</th><th>Plot Description</th>
-<tr><th>Model</th><th>Plot Description</th>
-<tr><th>Regression</th><th>Currently not available</th>
 </table>
 
 
