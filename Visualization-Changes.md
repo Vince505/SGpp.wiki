@@ -53,9 +53,8 @@ Linearcuts: Shows linear cut projection of the density estimation model as descr
 </table>
 
 ## Plotting using plotly
-The version of plotly used is 4.0.0
 ### Python
-You will need to install the plotly library in your python enviroment
+You will need to install the plotly library version 4.0.0 or higher in your python environment
 ```
 from plotly.offline import plot
 import json
@@ -66,6 +65,7 @@ with open(PATH_TO_JSON_FILE, 'r') as f:
 plot(fig, filename=PATH_TO_HTML_FILE+".html")
 ```
 ### R Studio
+You will need to install the plotly library version 4.0.0 or higher in your R environment
 ```
 install.packages("plotly")
 
