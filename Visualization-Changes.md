@@ -78,9 +78,34 @@ plotly_build(fig)
 
 ```
 ### Matlab
-Install the plotly library in Matlab by following this steps. 
-https://plot.ly/matlab/getting-started/
-Note: You will need to create a free plotly account in order to use plotly in Matlab. Since the installation requires a username and an API key
+Install the plotly library in Matlab by following this steps. <br></br>
+https://plot.ly/matlab/getting-started/<br></br><br></br>
+You will need to create a free plotly account in order to use plotly in Matlab. Since the installation requires a username and an API key.<br></br><br></br>
+
+**Note: The only plot that cannot be generated within Matlab is the Hierarchical Clustering output from Clustering Models, since Plotly for Matlab doesn't give support for animations.**
+
+
+```
+fname = PATH_TO_JSON_FILE;
+value = jsondecode(fileread(fname));
+value.layout.width = 800; % Plotly in matlab needs a resolution explicitly.
+value.layout.height = 650; % set the resolution to an adequate value
+
+p = plotlyfig; % empty figure object
+if length(value.data)>1 % Gives the data trace the correct list format
+    p.data = value.data;
+else
+    p.data = {value.data};
+end  
+p.layout = value.layout;
+
+p.PlotOptions.FileName = FILE_NAME; % Set the filename of the plot
+p.PlotOptions.Strip = 0;
+
+% Create a standalone HTML file in the working directory
+% Open the html file and verify that the plot was generated correctly
+plotlyoffline(p);
+```
 
 ## Visualization Configuration
 
