@@ -52,9 +52,10 @@ Linearcuts: Shows linear cut projection of the density estimation model as descr
 <tr><td>Regression</td><td>Currently not available</td>
 </table>
 
-## PlotTing using plotly
+## Plotting using plotly
 The version of plotly used is 4.0.0
 ### Python
+You will need to install the plotly library in your python enviroment
 ```
 from plotly.offline import plot
 import json
@@ -64,6 +65,22 @@ with open(PATH_TO_JSON_FILE, 'r') as f:
 
 plot(fig, filename=PATH_TO_HTML_FILE+".html")
 ```
+### R Studio
+```
+install.packages("plotly")
+
+library(jsonlite)
+library(plotly)
+
+fig <- read_json(PATH_TO_JSON_FILE)
+
+plotly_build(fig)
+
+```
+### Matlab
+Install the plotly library in Matlab by following this steps. 
+https://plot.ly/matlab/getting-started/
+Note: You will need to create a free plotly account in order to use plotly in Matlab. Since the installation requires a username and an API key
 
 ## Visualization Configuration
 
