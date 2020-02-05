@@ -174,12 +174,12 @@ Defining the json just like this will enable and run the visualization module:
         "targetDirectory": "./output",
         "targetFileType": "csv",
         "numBatches": 1,
+        "numberCores": 1
     },
     "parameters": {
         "perplexity": 30,
         "theta": 0.5,
-        "maxNumberIterations": 1000,
-        "numberCores": 1
+        "maxNumberIterations": 1000
     }
 },
 ```
