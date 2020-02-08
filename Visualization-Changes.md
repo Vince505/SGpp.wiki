@@ -109,12 +109,22 @@ plotlyoffline(p);
 ```
 ## Plot Examples
 ### Density Estimation
+Scatterplot
+[[images/scatterPlotDE.png]]<br></br><br></br>
 Heatmaps 2D
 [[images/HeatmapDE2D.png]]<br></br><br></br>
 Heatmaps Multidimensional 
 [[images/HeatMapDEMultiD.png]]<br></br><br></br>
 Linear Cuts
 [[images/LinearCuts.png]]<br></br><br></br>
+
+### Classification
+Scatterplot
+[[images/scatterPlotClassif.png]]<br></br><br></br>
+Heatmaps 2D
+[[images/HeatMapClass2d.png]]<br></br><br></br>
+Heatmaps Multidimensional 
+[[images/HeatMapClassMultiD.png]]<br></br><br></br>
 
 ### Clustering
 Scatterplots: Graph with densities
