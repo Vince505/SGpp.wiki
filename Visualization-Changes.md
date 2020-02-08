@@ -111,10 +111,10 @@ plotlyoffline(p);
 ### Density Estimation
 Heatmaps 2D
 [[images/HeatmapDE2D.png]]
-Heatmaps Multidimensionsl
-[[images/HeatMapDEMultiD.png]]
+Heatmaps Multidimensional
+[[images/.png]]
 Linear Cuts
-[[images/LinearCuts.png]]
+[[images/.png]]
 ## Visualization Configuration
 
 This attribute contains all the parameters necessary to run the visualization module. Note that this module is entirely optional so it must be defined in order to execute it. If the user wants to execute the module with all of the default parameters, an empty dictionary with key they "visualization" in the config file will suffice.
