@@ -36,6 +36,7 @@ As for this version, the visualization module generates outputs for Density Esti
 <tr><th>Model type</th><th>Plots</th>
 <tr><td>Density Estimation</td><td>Scatterplots: Shows all of the data points with the density values obtained from the model. If the data has 3 or more dimensions, a 2 dimensional embedding of the data will be shown.<br></br><br></br>
 Heatmaps: Shows a density heatmap with the sparse grid used in the current batch to train the model. If the model has 3 or more dimensions, the module will generate multiple outputs in which 2 dimensions will be used to generate cuts in of 0.5 of length value and 2 dimensions will be used to evaluate the heatmap. The remaining dimensions will be fixed at a constant value of 0.5. All possible combinations will be generated.<br></br><br></br>
+
 Linearcuts: Shows the linear cut projection of the density estimation model taking one dimension as variable. If the model has 2 or more dimensions, the module will generate multiple outputs in which 2 dimensions will be used to generate cuts in of 0.5 of length value and 1 dimension will be used to evaluate the graph. The remaining dimensions will be fixed at a constant value of 0.5. All possible combinations will be generated.<br></br><br></br>
 </td></tr>
 <tr><td>Classification</td><td>Scatterplots: Shows all of the data points with the predicted labels obtained from the model. If the data has 3 or more dimensions, a 2 dimensional embedding of the data will be shown.<br></br><br></br>
