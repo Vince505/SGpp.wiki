@@ -122,7 +122,7 @@ Linear Cuts
 Scatterplot
 [[images/scatterPlotClassif.png]]<br></br><br></br>
 Heatmaps 2D
-
+[[images/scatterPlotClassif.png]]<br></br><br></br>
 Heatmaps Multidimensional 
 [[images/HeatMapClassMultiD.png]]<br></br><br></br>
 
