@@ -25,6 +25,7 @@ The clustering configuration allows to specify parameters related to density bas
 <tr><td>kNearestNeighbors</td><td>Integer</td><td>[1, numberDataPoints]</td><td>This parameters establish the number of nearest neighbors uses to generate the graph</td><td></td><td>10</td></tr>
 <tr><td>minDensityThreshold</td><td>Float</td><td>[0,1]</td><td>Percentage of the max density threshold to be used as the minimum density threshold when generating the hierarchical clustering</td><td></td><td>0.1</td></tr>
 <tr><td>maxDensityThreshold</td><td>Float</td><td>[0,1]</td><td>Percentage of the max density threshold to be used as the maximum density threshold when generating the hierarchical clustering</td><td></td><td>0.5</td></tr>
+<tr><td>splitThreshold</td><td>Float</td><td>[0,1]</td><td>Split Threshold to determine if a cluster should be replaced by its children when generating the Hierarchy Tree</td><td></td><td>0.4</td></tr>
 <tr><td>steps</td><td>Integer</td><td>[1,inf)</td><td>Number of steps to run the post processing clustering step to generate a hierarchical clustering</td><td></td><td>10</td></tr>
 <tr><td>storeHierarchy</td><td>Boolean</td><td>True, False</td><td>Determines if the metadata of the hierarchy should be stored</td><td></td><td>False</td></tr>
 <tr><td>outputDirectory</td><td>String</td><td>Any valid directory</td><td>Directory to store the Hierarchy's Information</td><td>storeHierarchy=True</td><td>The executable current directory</td></tr>
